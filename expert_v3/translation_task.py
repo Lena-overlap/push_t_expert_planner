@@ -26,6 +26,9 @@ class TranslationTask:
         if not self.exhausted:
             result=self.run_staged()
             if result.status==Status.TERMINAL:return result
+            if result.reason == 'staged_repeated_cancel':
+                manager.transitions.append(dict(step=len(self.r.actions),
+                    task='translation_contact_selection', reason=result.reason))
         if manager.contacts is None:
             from contact_selection import ContactSelection
             if self.c is None:
@@ -42,13 +45,35 @@ class TranslationTask:
         return self.run_lookahead(manager)
     def run_staged(self):
         r=self.r;c=self.c
+        cancel_count = 0
+        cancel_pose = None
         while len(r.actions)<r.limit and fw.valid(r.m) and not r.reached():
             safe=SafeHandoff.staged(c,r.obs)
+            if safe and cancel_count >= 2 and not fw.ok(r.m,r.env):
+                pose = fw.pose(r.env)[3]
+                if np.linalg.norm(pose[:2]) < .001 and fw.close_pose(cancel_pose,pose,.0002,.2):
+                    # Hold the raised gripper for one control tick before replanning.
+                    hold = np.zeros(7)
+                    hold[-1] = 1. if c.grip_mode == 'closed' else -1.
+                    r.step(hold, ('translation', 'handoff_settle'))
+                    if not fw.valid(r.m) or r.reached() or len(r.actions) >= r.limit:
+                        return TaskResult(Status.TERMINAL, 'episode_end')
+                    self.exhausted = True
+                    return TaskResult(Status.BLOCKED,'staged_repeated_cancel')
             exhausted=getattr(c,'joint_terminal',False) or (getattr(c,'large_route',False) and getattr(c,'joint_attempts',0)>=3) or getattr(c,'_v5_terminal',False)
             if not fw.ok(r.m,r.env) and safe and exhausted:
                 self.exhausted=True;return TaskResult(Status.BLOCKED,'staged_exhausted')
             before=fw.pose(r.env)[3];eef=np.asarray(r.obs['robot0_eef_pos']).copy()
+            aborts_before = c.feedback_pre_push_aborts
             cmd=c.action(r.obs);self.reports.flush()
+            if c.feedback_pre_push_aborts > aborts_before:
+                if cancel_pose is None or not fw.close_pose(cancel_pose,before,.0002,.2):
+                    cancel_pose = before.copy()
+                    cancel_count = 0
+                cancel_count += 1
+            elif cancel_pose is not None and not fw.close_pose(cancel_pose,before,.0002,.2):
+                cancel_pose = None
+                cancel_count = 0
             r.step(cmd,('translation' if self.handoff else 'small_'+str(c.mode),str(c.phase)))
             after=fw.pose(r.env)[3]
             quiet=np.linalg.norm(cmd[:6])<.025 and fw.close_pose(before,after,.0002,.2) and np.linalg.norm(r.obs['robot0_eef_pos']-eef)<.0005

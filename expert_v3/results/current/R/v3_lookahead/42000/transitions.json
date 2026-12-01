@@ -3,5 +3,20 @@
     "step": 0,
     "task": "translation",
     "yaw_deg": 10.000000000000002
+  },
+  {
+    "step": 1458,
+    "task": "translation_contact_selection",
+    "reason": "staged_repeated_cancel"
+  },
+  {
+    "step": 1548,
+    "task": "rotation",
+    "yaw_deg": 10.94170828300125
+  },
+  {
+    "step": 1682,
+    "task": "translation",
+    "yaw_deg": 2.7029920739182054
   }
 ]
