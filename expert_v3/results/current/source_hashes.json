@@ -1,0 +1,15 @@
+{
+  "benchmark_full.py": "17d9052622e748e0ad172bc04d6c72c0bc9a873f6fdb1010c0e927888898c4c1",
+  "contact_selection.py": "5a756a0c31471ee85ee01628fff9d07a2976c6076badbdc7b4f2be4c7f8385dd",
+  "contracts.py": "b7ef3c68ad37fd5d6e39bb247333de96d9684ae680a3c89d11987f07a9d9a432",
+  "controller_factory.py": "78ba7fdf3e9fe6d8b9aa355f8b3c1321dff393b6d5cd2465d2f4bf4b11a7a835",
+  "recovery.py": "b383066a3254f5cb9fc092b2b4b0cbd45c44434b62f800ef813add2b7f57e893",
+  "rotation_lookahead.py": "d6e7ea63c0ea4084738370ad1c12254b643a31ad77b1445579880d28ff33c3ba",
+  "rotation_task.py": "7f73840d2ca21346fc2e7c3a4cfdda3c2cfe4650de765188f85c87a01af22c2e",
+  "run_expert.py": "9471a3f883ef9fcf369071b3595f40c5faac0ff0369806d92ab92c31d00d2f28",
+  "state.py": "48cd23517565b9b0e4a6a8e8514ff7665330c5ca2b7d1ef6b142a5cc8f609db7",
+  "task_manager.py": "6e8037642fe3edcb856bf7de1b3765f92ae2ce7a9854df53d7a8e2567f987bc2",
+  "telemetry.py": "cd7c447b19b4d56bb86001f0de6142a5c70cf327ff059b7ee902409d240cfd0d",
+  "translation_task.py": "4340a6d1dad66e2683674754dedb13a297a2d54e5bf5b2f5af9f0e949bb7884e",
+  "unified_rotation.py": "e410158a0d8e0116baff38c5f31dcb4b308d45b067dae39aea3ecb74fe8a5291"
+}

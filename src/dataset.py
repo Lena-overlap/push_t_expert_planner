@@ -49,7 +49,7 @@ def make_expert(env,args):
             feedback_fast_command=c.fast_command,feedback_yaw_guard_deg=0.,y_guard_enabled=True,
             y_guard_max_error_deg=c.y_guard_limit_deg,y_guard_worsening_deg=c.y_guard_worsen_deg,
             motion_evidence_enabled=True)
-    return StagedBaselineExpert(env,factory,episode_steps=STEPS,budget_steps=240)
+    return StagedBaselineExpert(env,factory,episode_steps=getattr(env,"expert_step_limit",STEPS),budget_steps=240)
 
 
 def reseed(env, seed):
@@ -81,12 +81,14 @@ def exact_yaw_reset(env, seed, signed_degrees, reseed):
     return env._get_observations(force_update=True)
 
 
-def make_env(record):
+def make_env(record, max_steps=STEPS):
     from environment import PandaPushTRandom, default_metadata
     kwargs=dict(default_metadata()['env_kwargs'])
-    kwargs.update(horizon=STEPS, ignore_done=True, has_renderer=False,
+    kwargs.update(horizon=max_steps, ignore_done=True, has_renderer=False,
                   has_offscreen_renderer=record, use_camera_obs=False, hard_reset=False)
-    return PandaPushTRandom(**kwargs)
+    env=PandaPushTRandom(**kwargs)
+    env.expert_step_limit=int(max_steps)
+    return env
 
 
 def stage_phase(expert):
@@ -99,14 +101,14 @@ def stage_phase(expert):
     return 'initial','reset'
 
 
-def annotate(frame, label, step, m, stage, phase, success):
+def annotate(frame, label, step, m, stage, phase, success, max_steps=STEPS):
     from PIL import Image,ImageDraw,ImageFont
     im=Image.fromarray(np.asarray(frame,dtype=np.uint8)).convert('RGB')
     draw=ImageDraw.Draw(im)
     try: font=ImageFont.truetype('DejaVuSans.ttf',16)
     except OSError: font=ImageFont.load_default()
     draw.rectangle((0,0,im.width,79),fill=(22,28,36))
-    lines=(f'{label} | step {step:03d}/{STEPS} | {step/20:.2f}s',
+    lines=(f'{label} | step {step:03d}/{max_steps} | {step/20:.2f}s',
            f'IoU {m["iou"]:.3f} | yaw {m["yaw_error_degrees"]:.2f} deg | pos {1000*m["position_error"]:.1f} mm',
            f'{stage} / {phase}' + (' | SUCCESS' if success else ''))
     for i,line in enumerate(lines):
@@ -127,7 +129,7 @@ class Video:
         # robosuite MuJoCo offscreen readback is bottom-up.
         frame=np.asarray(frame)[::-1].copy()
         if frame.shape!=(a.height,a.width,3): raise ValueError(f'Unexpected camera image shape {frame.shape}')
-        self.writer.append_data(annotate(frame,label,step,m,stage,phase,ok)); self.frames+=1
+        self.writer.append_data(annotate(frame,label,step,m,stage,phase,ok,getattr(a,"max_steps",STEPS))); self.frames+=1
     def close(self):
         self.writer.close()
 

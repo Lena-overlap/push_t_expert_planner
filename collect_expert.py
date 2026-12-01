@@ -1,7 +1,7 @@
-"""Run the unchanged baseline, then physical-rollout search on failed cases."""
+"""Collect forward closed-loop expert trajectories."""
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT/'src'))
-from expert_search import main
+sys.path[:0]=[str(ROOT/'expert_v3'),str(ROOT/'src')]
+from collection import main
 if __name__=='__main__': main(ROOT)

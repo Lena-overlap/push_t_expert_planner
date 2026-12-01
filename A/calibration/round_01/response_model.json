@@ -1,0 +1,1023 @@
+{
+  "version": 1,
+  "shape": "A",
+  "config": {
+    "shape": "A",
+    "parts": [
+      [
+        -0.030000000000000002,
+        0.05,
+        0.01,
+        0.01
+      ],
+      [
+        -0.010000000000000002,
+        0.05,
+        0.01,
+        0.01
+      ],
+      [
+        0.009999999999999995,
+        0.05,
+        0.01,
+        0.01
+      ],
+      [
+        0.03,
+        0.05,
+        0.01,
+        0.01
+      ],
+      [
+        -0.05,
+        0.030000000000000002,
+        0.01,
+        0.01
+      ],
+      [
+        -0.030000000000000002,
+        0.030000000000000002,
+        0.01,
+        0.01
+      ],
+      [
+        0.03,
+        0.030000000000000002,
+        0.01,
+        0.01
+      ],
+      [
+        0.05,
+        0.030000000000000002,
+        0.01,
+        0.01
+      ],
+      [
+        -0.05,
+        0.010000000000000002,
+        0.01,
+        0.01
+      ],
+      [
+        0.05,
+        0.010000000000000002,
+        0.01,
+        0.01
+      ],
+      [
+        -0.05,
+        -0.009999999999999995,
+        0.01,
+        0.01
+      ],
+      [
+        -0.030000000000000002,
+        -0.009999999999999995,
+        0.01,
+        0.01
+      ],
+      [
+        -0.010000000000000002,
+        -0.009999999999999995,
+        0.01,
+        0.01
+      ],
+      [
+        0.009999999999999995,
+        -0.009999999999999995,
+        0.01,
+        0.01
+      ],
+      [
+        0.03,
+        -0.009999999999999995,
+        0.01,
+        0.01
+      ],
+      [
+        0.05,
+        -0.009999999999999995,
+        0.01,
+        0.01
+      ],
+      [
+        -0.05,
+        -0.03,
+        0.01,
+        0.01
+      ],
+      [
+        0.05,
+        -0.03,
+        0.01,
+        0.01
+      ],
+      [
+        -0.05,
+        -0.05,
+        0.01,
+        0.01
+      ],
+      [
+        0.05,
+        -0.05,
+        0.01,
+        0.01
+      ]
+    ],
+    "center_of_mass": [
+      -2.371692482008614e-18,
+      0.006000000000000008
+    ],
+    "repeats": 5,
+    "distance_mm": 25,
+    "seed": 61000,
+    "code_sha256": "79c6722182509b8b5b584aa488eb8220c2f4d3d2a6605684d43783413670e2b3"
+  },
+  "normalization": "local SE2 change per measured metre of tool travel after verified contact",
+  "completed": 240,
+  "planned": 240,
+  "valid_probes": 181,
+  "held_out_validated": false,
+  "entries": [
+    {
+      "contact_id": 0,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        1.0033220593866536,
+        0.005932089779196423,
+        -0.12054335536623532
+      ],
+      "mad_per_m_eef": [
+        0.002862453654450925,
+        0.016779542642452648,
+        0.008192814178849941
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 0,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        1.0015513787128851,
+        -0.005409721041063708,
+        -0.0490751960225423
+      ],
+      "mad_per_m_eef": [
+        0.0007382256841664825,
+        0.017913645216617168,
+        0.026791892847967423
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 0,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        1.0022333217063624,
+        -0.011735411686963989,
+        -0.06876633126563576
+      ],
+      "mad_per_m_eef": [
+        0.0004181180506865889,
+        0.01234566144305233,
+        0.013928564278454153
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 0,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 2,
+      "contact_successes": 5,
+      "reliable": false,
+      "response_per_m_eef": [
+        1.0041316554904902,
+        -0.04187436162186151,
+        -0.09934377126759862
+      ],
+      "mad_per_m_eef": [
+        0.0005170618680307992,
+        0.020245504209961684,
+        0.020590352833711648
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 1,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -1.001267433426781,
+        0.006113534584980186,
+        -0.12513733409234717
+      ],
+      "mad_per_m_eef": [
+        0.0009607530442784507,
+        0.004671260181609438,
+        0.009012998961605886
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 1,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -1.0049367869517103,
+        0.004689795744917772,
+        0.2498943920629957
+      ],
+      "mad_per_m_eef": [
+        0.0013575832904875185,
+        0.009004875494227628,
+        0.08755921682799031
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 1,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -1.0060879107586105,
+        -0.03776873736596056,
+        -0.06907393929302907
+      ],
+      "mad_per_m_eef": [
+        0.0007802418410134404,
+        0.00025036571171800637,
+        0.0008571615761450851
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 1,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.9979985060801432,
+        -0.022441001582422487,
+        0.35212388711907944
+      ],
+      "mad_per_m_eef": [
+        0.0019014984681173797,
+        0.017128270140849187,
+        0.05509880051550936
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 2,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.2121335505514838,
+        0.7091297690475749,
+        -6.439315637872595
+      ],
+      "mad_per_m_eef": [
+        0.01508380195843842,
+        0.003786476137476291,
+        0.10134301523635969
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 2,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.23426930527318207,
+        0.7134720802367435,
+        -6.326780281901939
+      ],
+      "mad_per_m_eef": [
+        0.003749867449348132,
+        0.0032330210903709355,
+        0.13202830258802933
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 2,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.23473588709206264,
+        0.7131577733098464,
+        -6.508530369862899
+      ],
+      "mad_per_m_eef": [
+        0.005733296208850908,
+        0.003208114491902392,
+        0.08385145360475121
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 2,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.21842990926110484,
+        0.7006823948563752,
+        -6.737672943345566
+      ],
+      "mad_per_m_eef": [
+        0.008854685079720037,
+        0.0020366385317031055,
+        0.010013778733778622
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 3,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.23330056462523002,
+        0.7017425802518321,
+        6.415271329713512
+      ],
+      "mad_per_m_eef": [
+        0.02512900582183679,
+        0.019461809562382193,
+        0.13367538997826411
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 3,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.19374532425537352,
+        0.7069194282627422,
+        6.590173112415239
+      ],
+      "mad_per_m_eef": [
+        0.0035465056580991916,
+        0.00217587096314642,
+        0.030987541750600478
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 3,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 4,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.2048978406812237,
+        0.7024725962959477,
+        6.573042191334412
+      ],
+      "mad_per_m_eef": [
+        0.011798314604317114,
+        0.006120970545063553,
+        0.1681936307602605
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 3,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.20527598076529602,
+        0.7140686747977619,
+        6.404998970567957
+      ],
+      "mad_per_m_eef": [
+        0.014234491603237379,
+        0.003526693181408247,
+        0.08598191094358798
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 4,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.14632245875161504,
+        -0.9597712314036126,
+        3.328547868091007
+      ],
+      "mad_per_m_eef": [
+        0.005000811695784063,
+        0.002927090464006188,
+        0.15810352659480165
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 4,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.18734182718794315,
+        -0.9332476350173518,
+        4.121421812105059
+      ],
+      "mad_per_m_eef": [
+        0.02132035663619361,
+        0.026722645570564807,
+        0.48463245221865137
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 4,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.19200363552921554,
+        -0.9332864531872398,
+        4.080160188523193
+      ],
+      "mad_per_m_eef": [
+        0.017615668569604045,
+        0.015885512725959672,
+        0.43256051811690366
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 4,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.1526474715772089,
+        -0.9679923305695498,
+        2.953400702624831
+      ],
+      "mad_per_m_eef": [
+        0.0048521474668554165,
+        0.0011092461866667458,
+        0.32636374216146935
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 5,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.1811503782216192,
+        -0.9513892356168528,
+        -3.806073854880251
+      ],
+      "mad_per_m_eef": [
+        0.015654440889873167,
+        0.0032334761580250504,
+        0.18981689606207253
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 5,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.17910859525080375,
+        -0.9605674702743986,
+        -3.2915725808153704
+      ],
+      "mad_per_m_eef": [
+        0.010815954849858672,
+        0.010040099139499992,
+        0.16923020852481585
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 5,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.11581040123006983,
+        -0.9807468344129553,
+        -2.2998615476993565
+      ],
+      "mad_per_m_eef": [
+        0.009789252414106268,
+        0.003800169764463013,
+        0.2821666245555303
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 5,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.19063664236276232,
+        -0.9410095165031591,
+        -4.064370729444058
+      ],
+      "mad_per_m_eef": [
+        0.011887682688324824,
+        0.008980660142643093,
+        0.05758569212136422
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 6,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 4,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.9876629376551035,
+        -0.07045148761457999,
+        -1.4171997501171094
+      ],
+      "mad_per_m_eef": [
+        0.004032219064192599,
+        0.008930423990180868,
+        0.3436108150767846
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 6,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.9939202647862803,
+        -0.05014901516537275,
+        -0.713965581643284
+      ],
+      "mad_per_m_eef": [
+        0.004735933965986261,
+        0.012369349161225424,
+        0.42344891219480485
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 6,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.9784377310648267,
+        -0.1184577310368527,
+        -1.5662139342060373
+      ],
+      "mad_per_m_eef": [
+        0.012853124678288086,
+        0.03331887446447384,
+        0.6092864549891099
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 6,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.977408786509429,
+        -0.08899110496698201,
+        -1.7777455692184023
+      ],
+      "mad_per_m_eef": [
+        0.004813212797489808,
+        0.00828382075755757,
+        0.3533151766578645
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 7,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 4,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.834475391497374,
+        0.25849802196041877,
+        5.638136132182981
+      ],
+      "mad_per_m_eef": [
+        0.053244098890136926,
+        0.006839331125425507,
+        0.7805450956445199
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 7,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 4,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.8579737872754576,
+        0.2733794024777176,
+        5.118400953259036
+      ],
+      "mad_per_m_eef": [
+        0.04407766025710069,
+        0.006249856714319768,
+        0.24431849656206683
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 7,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.8917835863823725,
+        0.22175975783513388,
+        4.863301981883157
+      ],
+      "mad_per_m_eef": [
+        0.0038743386761240783,
+        0.021722502847485475,
+        0.1621011594302919
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 7,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.8933093813641404,
+        0.26569710236091626,
+        4.876595655675575
+      ],
+      "mad_per_m_eef": [
+        0.0010329665306447744,
+        0.022126718837708614,
+        0.04963586312370705
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 8,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.9914628848362697,
+        -0.05868197600157012,
+        1.08234474074976
+      ],
+      "mad_per_m_eef": [
+        0.0021445406622419005,
+        0.01107498646101758,
+        0.0814197842054869
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 8,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.9822448038562535,
+        -0.07683062071436295,
+        1.6543860215999195
+      ],
+      "mad_per_m_eef": [
+        0.002180241829020102,
+        0.012207817297173185,
+        0.15431027163896682
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 8,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.9816907056631008,
+        -0.0765735912198939,
+        1.2912366726397908
+      ],
+      "mad_per_m_eef": [
+        0.004688148984130058,
+        0.00984331409650678,
+        0.5436068787059847
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 8,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.9412065609561757,
+        -0.1529709032294408,
+        2.714701611924791
+      ],
+      "mad_per_m_eef": [
+        0.011766536075948464,
+        0.01680376947840853,
+        0.38032021875404665
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 9,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.756137059878871,
+        0.29481136990394186,
+        -6.407118122109448
+      ],
+      "mad_per_m_eef": [
+        0.0049951230306688466,
+        0.015478520558697056,
+        0.12131233959576537
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 9,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.7805745607905803,
+        0.3009674645805169,
+        -6.2925323747662665
+      ],
+      "mad_per_m_eef": [
+        0.0015433703336110716,
+        0.011685518897775471,
+        0.16721198288978822
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 9,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.794015353824985,
+        0.2709194600019032,
+        -6.241700793362909
+      ],
+      "mad_per_m_eef": [
+        0.01186369999549075,
+        0.01186660519584709,
+        0.22092424168949787
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 9,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.8062481530848233,
+        0.26085402055661555,
+        -5.935103922491215
+      ],
+      "mad_per_m_eef": [
+        0.007231415786337347,
+        0.008768169379360868,
+        0.18917207115193335
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 10,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.019033453747632018,
+        -1.0043270771337616,
+        -0.12746477700463626
+      ],
+      "mad_per_m_eef": [
+        0.010494010731269668,
+        0.0003649017222683293,
+        0.015610070040559046
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 10,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.03143032640142133,
+        -0.9984338159966346,
+        -0.07335427174448572
+      ],
+      "mad_per_m_eef": [
+        0.002507610223545252,
+        0.0007685933280593416,
+        0.003745451883589157
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 10,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        -0.0026307369603543306,
+        -1.002901486523501,
+        -0.06743264158890155
+      ],
+      "mad_per_m_eef": [
+        0.007205133314942551,
+        0.0031633060631560683,
+        0.052914415130700915
+      ],
+      "rotation_sign_consistency": null
+    },
+    {
+      "contact_id": 10,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "contact_successes": 5,
+      "reliable": true,
+      "response_per_m_eef": [
+        0.0009263481115971122,
+        -0.9999516543527587,
+        -0.05811037244681857
+      ],
+      "mad_per_m_eef": [
+        0.007888819384490316,
+        0.0016515838855160059,
+        0.026451666277546953
+      ],
+      "rotation_sign_consistency": 1.0
+    },
+    {
+      "contact_id": 11,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 0,
+      "contact_successes": 0,
+      "reliable": false
+    },
+    {
+      "contact_id": 11,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 0,
+      "contact_successes": 0,
+      "reliable": false
+    },
+    {
+      "contact_id": 11,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 0,
+      "contact_successes": 1,
+      "reliable": false
+    },
+    {
+      "contact_id": 11,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 1,
+      "contact_successes": 3,
+      "reliable": false,
+      "response_per_m_eef": [
+        -0.24631850672299663,
+        -0.9833846752036424,
+        -1.8532107280993593
+      ],
+      "mad_per_m_eef": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_sign_consistency": 1.0
+    }
+  ]
+}

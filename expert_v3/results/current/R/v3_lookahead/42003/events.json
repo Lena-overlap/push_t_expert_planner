@@ -1,0 +1,19 @@
+[
+  {
+    "trial": 1,
+    "mode": "trim",
+    "face": "xp_upper",
+    "distance_m": 0.0048,
+    "parent_steps": 340,
+    "steps": 394,
+    "elapsed": 54,
+    "parent_iou": 0.7376428765991376,
+    "iou": 0.9111277082807013,
+    "yaw_deg": 1.8296569190551308,
+    "position_m": 0.0008062876665286418,
+    "clear": true,
+    "success": "True",
+    "predicted_terminal_iou": 0.9265300398476901,
+    "actual_yaw_change_deg": -1.4391012953261757
+  }
+]

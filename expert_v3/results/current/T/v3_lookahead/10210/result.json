@@ -1,0 +1,18 @@
+{
+  "shape": "T",
+  "arm": "v3_lookahead",
+  "seed": 10210,
+  "angle": -120.0,
+  "success": true,
+  "steps": 332,
+  "reason": "success",
+  "final_iou": 0.9335689621720639,
+  "position_mm": 1.4222211595527643,
+  "yaw_deg": 1.2574419329292876,
+  "action_sha256": "5b3cbe4823c84d6fa72f47689d9aea6bcaddb3c40cc1beac907c67c7a2b97997",
+  "observation_sha256": "a2e1d85d2e53164e9bf4218ca27372fd5df96a11d4f625ddc8a874a117be9e5d",
+  "initial_angle": -120.0,
+  "events": 0,
+  "fresh_replay": true,
+  "max_observation_error": 0.0
+}

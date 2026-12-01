@@ -1,124 +1,80 @@
-# Push-T Expert Planner
+# 用 Panda 机械臂推 T、S、A、R
 
-**Contact-Aware Hybrid Expert Planning for Robotic T-Shaped Object Pushing**
+机械臂在 MuJoCo 桌面上把字母推到绿色目标轮廓，并对齐朝向。四种字母共用同一套动作专家，各自提供几何形状、候选接触点和标定得到的推动响应。专家读取仿真位姿，执行真实接触，并记录可回放的动作示范。使用这些示范训练视觉策略的步骤见 [ACT 指南](act/README.md)。
 
-在 MuJoCo / robosuite 中控制 Franka Panda 机械臂推动 T 形物体，生成用于模仿学习的专家状态–动作轨迹。初始角度误差覆盖正负 0–180°，支持多进程采集、仿真状态缓存和代表性轨迹录像。
+## 动作专家怎样完成一次推动
 
-## 1. 算法
+![动作专家流程：离线标定生成字母响应模型；在线按初始角度分流到旋转或平移，任务内部可连续执行多次接触。](docs/expert-flow.png)
 
-混合专家控制器结合分阶段基线控制与接触感知多步联合规划，在有限执行时间内寻找满足任务成功条件的物理轨迹。
+### 推之前怎样标定
 
-1. **分阶段基线**：使用标定接触响应和闭环旋转、平移控制完成任务，同时记录真实中间状态。
-2. **联合位姿规划**：基于 T 块几何、接触点、可达范围和剩余时间，预测多个推动动作对位置与角度的联合影响。
-3. **物理反馈搜索**：当基线未成功时，对候选动作执行物理仿真，测量实际位姿变化、修正接触响应并重新规划。可选的针对性恢复搜索根据实际终点拟合推动距离、尝试分段旋转并剪除饱和动作。
-4. **状态缓存**：保存仿真与控制器状态，复用搜索分支的历史轨迹，定期核对恢复一致性；异常时使用完整重放。
-5. **轨迹验证**：只导出满足成功与稳定性要求的轨迹。搜索成功轨迹须经过完整动作重放验证。
+标定回答的是一个具体问题：**从字母外缘的这个点往里推，字母会往哪边走、转多少？** S、A、R 的首轮各选 12 个候选点，把物体在桌面上的绝对朝向分成 4 个 90° 区间，每个点在每个区间试 5 次，共 240 次。这里的朝向用于标定，与下文评测的“物体相对目标偏了多少度”是两个不同的量。
 
-任务上限为 400 个控制步（20 Hz），每个动作 7 维。环境成功条件为 IoU ≥ 0.85、物体直立且在桌面上；专家数据默认还要求连续 10 步成功且末端达到安全抬升高度。分阶段基线内部采用有限接触序列，混合专家不限制总推动次数。离线搜索的额外仿真步数不计入最终专家轨迹的 400 步预算。
+每次探测先接近、下降并确认接触，再沿接触法向推动约 25 毫米，记录物体在自身坐标系中的位移、转角和机械臂的实际行程。未接触、无有效运动或受障碍干扰的记录保留作诊断。有效样本按接触点汇总，数据足够时再按朝向细分。规划平移时，用它估计推多远会产生多少位移和转角；规划独立旋转时，用它估计转过一定角度会带来多少漂移。
 
-## 2. 环境准备
-
-建议沿用已能运行 Push-T 的 Python 环境。依赖见 `requirements.txt`。两份接触标定文件位于 `config/`，无需重新标定。
-
-```bash
-python check_setup.py
-```
-
-## 3. 生成专家数据
-
-先测试 24 个随机场景，并只录制 4 个代表性视频：
-
-```bash
-python collect_expert.py --fresh --wide-angles --per-bin 4 --video --video-count 4
-```
-
-正式采集 0–90°（600 个初始场景）：
-
-```bash
-python collect_expert.py --collect --per-bin 100 --workers 4 --trials 40 --rescue-trials 0 --cache-nodes 16 --no-video
-```
-
-正式采集 90–180°（600 个初始场景）：
-
-```bash
-python collect_expert.py --collect --wide-angles --per-bin 100 --workers 4 --trials 40 --rescue-trials 0 --cache-nodes 16 --no-video
-```
-
-每 15° 为一个区间，正负角度均衡；实际成功轨迹数量取决于物理仿真结果。正式采集配置默认建议关闭额外恢复搜索，优先提高有效数据吞吐量。若需要针对困难场景进行补充，可设置 `--rescue-trials 24`。
-
-| 参数 | 用途 |
+| 字母 | 当前专家使用的标定来源 |
 |---|---|
-| `--fresh` / `--collect` | 小规模试运行 / 正式采集；未指定模式时默认小规模运行 |
-| `--wide-angles` | 采样绝对角度误差 90–180°，否则为 0–90° |
-| `--per-bin` | 每个角度区间的场景数，必须为正偶数 |
-| `--seed` | 起始环境 seed |
-| `--workers` | 独立仿真进程数 |
-| `--trials` | 每个失败场景的常规搜索预算 |
-| `--rescue-trials` | 额外恢复搜索预算，0 表示关闭 |
-| `--cache-nodes` | 每个仿真进程的缓存节点数，0 表示关闭 |
-| `--cases-file` | 读取已有 `cases.csv`，复现完全相同的初始场景 |
-| `--output` | 自定义输出目录 |
-| `--video --video-count N` | 预选 N 个典型案例录像；录像使用单进程 |
-| `--plan-only` | 仅生成场景清单，不运行仿真 |
+| T | 沿用原库模型。[旋转标定](config/contact_model.json)记录了 240 次探测和 4 个朝向区间；[平移响应](config/contact_response_model.json)来自原专家开发阶段的推动记录。 |
+| S | 首轮 240 次，另在 4 个外缘偏心点补测 74 次，用于补充旋转候选。[首轮](S/calibrate_s.py) · [旋转补测](S/calibrate_s_rotation.py) · [响应建模](S/t_aligned_adapter.py) |
+| A | 240 次中有 181 次有效，最终采用 11 个接触点。[标定](A/calibrate_a.py) · [响应建模](A/a_adapter.py) |
+| R | 240 次中有 186 次有效，最终采用 12 个接触点。[标定](R/calibrate_r.py) · [响应建模](R/r_adapter.py) |
 
-其他运行参数可通过 `python collect_expert.py --help` 查看。录像不影响专家数据筛选。默认结果路径不会覆盖已存在的批次结果。
+### 运行时怎样交接
 
-## 4. 项目结构
+顶层决定何时交给旋转或平移。一次会话可以连续执行多次接触，每次根据实际运动调整下一推。**15° 决定开局先做什么**；进入独立旋转后以约 **2.5°** 为目标。旋转受阻时可安全交接给平移前瞻。
 
-```text
-push_t_expert/
-├── README.md
-├── requirements.txt
-├── collect_expert.py              # 唯一任务执行与数据采集入口
-├── check_setup.py                 # 环境及标定文件检查
-├── config/
-│   ├── contact_model.json         # 旋转接触标定
-│   └── contact_response_model.json # 平移与转角联合响应标定
-└── src/
-    ├── environment.py             # Push-T 环境及随机初始化配置
-    ├── geometry.py                # T 块几何、接触候选与 IoU
-    ├── rotation_controller.py     # 旋转与机器人运动控制基元
-    ├── translation_controller.py  # 闭环平移、接触保持与动态修正
-    ├── contact_planner.py         # 标定模型及多接触序列规划
-    ├── baseline.py                # 分阶段控制与旋转/平移切换
-    ├── joint_lookahead.py         # 多步联合位姿预测
-    ├── expert_search.py           # 混合搜索与批量采集调度
-    ├── physical_feedback.py       # 实测响应及针对性恢复规划
-    ├── sim_checkpoint.py          # 状态缓存、一致性核对与回退
-    └── dataset.py                 # 场景采样、轨迹导出与录像
+### Continuous 和 Arc 怎样旋转？
+
+两者共用同一个旋转控制器：先选接触点，机械臂贴住字母边缘推动，让字母边走边转，并根据实测转角修正动作。**主要区别在于推到常规行程上限时，凭什么决定继续用这个接触点。** 下表的毫米数指机械臂末端在本次推动中走过的路程。
+
+| 模式 | 开局何时用 | 在同一个接触点上怎样推 |
+|---|---|---|
+| **Continuous（连续推转）** | 初始角度误差约 15–60° | 通常推到 105 毫米就退开、复测并重新选点。如果本次接触开始时误差至少 45°，已经纠正至少 35°，只剩 2.5–15° 待修，且运动正常、预算充足，可以延长到最多 155 毫米，争取在这次接触内收尾。 |
+| **Arc（弧线推转）** | 初始角度误差大于约 60° | 推到 105 毫米且已向目标转过至少 25° 时，用刚测到的位移和转角预测剩余弧线。如果物体和末端的预测路径都在工作区内，预计行程和步数也足够，就保持接触继续推，行程上限放宽到 265 毫米。 |
+
+两种模式都会在达到角度目标、转错方向、停滞或漂移过大时结束当前推动。需要继续旋转时，控制器退开并重新选点。[旋转执行与续推条件](expert_v3/unified_rotation.py) · [旋转选点](expert_v3/rotation_lookahead.py)
+
+### 平移怎样做前瞻？
+
+平移的四接触前瞻预测最多四次接触组成的路线，每次只执行第一推，再按实际位姿重新规划。位置误差小于 5 毫米且角度误差小于 5° 时，平移选点还会比较 1–6 毫米的短推，选择预计能提高轮廓重合度的一步。
+
+**每条路线都受同一套结束条件约束。** 达标后退离、抬升并验证稳定成功；姿态失效、预算耗尽，或前瞻阶段找不到可用接触时，记录失败原因。前瞻阶段连续六次接触未取得足够进展也会停止。
+
+### 从流程找到代码
+
+| 层级 | 负责什么 | 对应脚本 |
+|---|---|---|
+| 顶层调度 | 开局分流、旋转与平移的交接、任务结束 | [task_manager.py](expert_v3/task_manager.py) · [state.py](expert_v3/state.py) |
+| 旋转控制 | 管理一次旋转会话的多次尝试，预测并选择接触点，执行接近、推动和退离 | [rotation_task.py](expert_v3/rotation_task.py) · [rotation_lookahead.py](expert_v3/rotation_lookahead.py) · [unified_rotation.py](expert_v3/unified_rotation.py) |
+| 平移控制 | 先运行分阶段计划，再按需要做四接触前瞻、单步微调或请求旋转 | [translation_task.py](expert_v3/translation_task.py) · [contact_selection.py](expert_v3/contact_selection.py) · [joint_lookahead.py](src/joint_lookahead.py) |
+| 执行与反馈 | 检查工作区边界，执行前瞻选出的推动，记录实测响应和无效接触 | [recovery.py](expert_v3/recovery.py) · [forward_expert.py](src/forward_expert.py) · [telemetry.py](expert_v3/telemetry.py) |
+| 字母环境与模型 | 提供轮廓、接触点和推动响应，供同一控制器调用 | [T 环境](src/environment.py) · [T 标定](config) · [S 适配](S/t_aligned_adapter.py) · [A 适配](A/a_adapter.py) · [R 适配](R/r_adapter.py) |
+
+## 测试范围与成功率
+
+每个字母使用同一份 **28 个固定场景**。下表按初始朝向相对目标的**绝对偏差**汇总，合并正负方向。10° 和 35° 各有 2 场（每个方向 1 个种子），其余角度各有 4 场（每个方向 2 个种子）。±180° 对应同一几何朝向，两组使用不同种子。
+
+| 字母 | 10° | 35° | 60° | 90° | 120° | 150° | 165° | 180° | 总成功率 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| T | 2/2 | 2/2 | 4/4 | 4/4 | 4/4 | 4/4 | 2/4 | 3/4 | **25/28 · 89.3%** |
+| S | 2/2 | 2/2 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | **28/28 · 100%** |
+| A | 1/2 | 2/2 | 4/4 | 4/4 | 2/4 | 4/4 | 4/4 | 3/4 | **24/28 · 85.7%** |
+| R | 0/2 | 2/2 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | 4/4 | **26/28 · 92.9%** |
+
+- **场景如何生成**　种子决定物体初始位置、目标位姿和 8 个桌面障碍物的位置。起点至目标的纵向距离采样为 105–150 毫米，另加 ±15 毫米的横向偏移。障碍物避开起点至目标的直线路径。重置完成后，只把物体的初始朝向设为指定偏差。每场以 20 Hz 控制，最多 2000 步。
+- **怎样算成功**　物体保持直立、位于桌面上，俯视轮廓与目标的交并比（IoU）≥ 0.85，连续满足 10 步，结束时机械臂末端高度 ≥ 0.895 米。S、A、R 还要求相对指定目标朝向的误差 ≤ 5°；T 沿用原任务的重合度判据。
+- **如何解读**　112 场中有 103 场成功，所有成功轨迹均在新建环境中逐步回放验证。成功率仅针对这批固定场景；其中包含开发阶段用过的种子。逐场结果同时保留成功与失败。[场景与种子清单](expert_v3/results/current/manifest.json) · [逐场成绩](expert_v3/results/current/summary.csv) · [轨迹与失败记录](expert_v3/results/current)
+
+## 运行与复现
+
+在仓库根目录、已安装项目依赖的 Python 环境中运行。输出目录使用新路径。
+
+```bash
+# 复现 S 的一个 −165° 场景
+python expert_v3/run_expert.py --shape S --seed 10218 --angle -165 --output results/example_S
+
+# 每个字母运行完整的 28 场测试
+python expert_v3/benchmark_full.py --shapes T S A R --workers 4 --output results/evaluation
 ```
 
-## 5. 数据输出
-
-结果默认保存于 `results/fresh/` 或 `results/collect/`，大角度采集带 `_90_180` 后缀。指定场景清单时使用 `results/cases/`。
-
-| 文件 | 内容 |
-|---|---|
-| `demos/*.npz` | 通过验证的成功专家轨迹 |
-| `summary.csv` | 每个场景的成功率指标、IoU、步数、耗时与缓存统计 |
-| `cases.csv` / `run_config.json` | 初始场景与运行配置 |
-| `search_trials.csv` | 物理搜索分支与实际接触反馈 |
-| `traces/` / `case_reports/` | 轨迹诊断与单场景报告 |
-| `videos/` | 可选 MP4 录像 |
-
-每条专家轨迹的长度 T ≤ 400，包含：
-
-| 数组 | 含义 |
-|---|---|
-| `actions` | T × 7 控制动作 |
-| `obs/<key>` | T+1 帧原环境数值观测 |
-| `stage`, `phase` | T 个控制阶段和动作阶段标签 |
-| `success`, `iou` | T+1 帧任务状态 |
-| `task_target_xy_yaw` | T+1 帧目标位姿 |
-| `metadata_json` | seed、初始角度、算法与标定摘要等元数据 |
-
-```python
-import numpy as np
-
-with np.load("results/collect/demos/example.npz", allow_pickle=False) as demo:
-    actions = demo["actions"]
-    observations = {key[4:]: demo[key] for key in demo.files if key.startswith("obs/")}
-```
-
-第 t 个动作对应第 t 帧观测，下一帧为执行后的观测。当前导出为状态型模仿学习数据，MP4 录像不是同步视觉训练数据。建议按完整轨迹与 seed 划分训练、验证和测试集，并检查各角度区间的覆盖率。
-
+环境依赖见 [requirements.txt](requirements.txt)。单场运行入口是 [run_expert.py](expert_v3/run_expert.py)，批量评测与成功轨迹回放入口是 [benchmark_full.py](expert_v3/benchmark_full.py)。视觉示范采集、ACT 训练和闭环评估见 [ACT 指南](act/README.md)。

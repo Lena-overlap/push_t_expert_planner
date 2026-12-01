@@ -145,7 +145,7 @@ class RepositioningPushTExpert:
         candidates = list(per_contact.values())
         if self.last_error is None or self.last_error < 0.065:
             candidates.extend(choice for choice in choices[:4] if per_contact[choice[1]] is not choice)
-        remaining_steps = 400 - real.timestep
+        remaining_steps = getattr(real,"expert_step_limit",400) - real.timestep
         if remaining_steps <= 0:
             return choices[0]
         best_score, best_choice = float("inf"), choices[0]

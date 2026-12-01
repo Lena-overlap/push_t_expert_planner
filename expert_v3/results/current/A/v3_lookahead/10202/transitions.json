@@ -1,0 +1,22 @@
+[
+  {
+    "step": 0,
+    "task": "rotation",
+    "yaw_deg": 59.99999999999999
+  },
+  {
+    "step": 240,
+    "task": "translation",
+    "yaw_deg": 38.10357874320774
+  },
+  {
+    "step": 240,
+    "task": "rotation",
+    "yaw_deg": 38.10357874320774
+  },
+  {
+    "step": 315,
+    "task": "translation",
+    "yaw_deg": 1.5020679902255691
+  }
+]

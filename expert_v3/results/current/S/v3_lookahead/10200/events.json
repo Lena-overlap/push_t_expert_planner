@@ -1,0 +1,53 @@
+[
+  {
+    "trial": 1,
+    "mode": "push",
+    "face": "xp_lower",
+    "distance_m": 0.05,
+    "parent_steps": 224,
+    "steps": 292,
+    "elapsed": 68,
+    "parent_iou": 0.059667799321760244,
+    "iou": 0.1338752830639863,
+    "yaw_deg": 13.118503934819607,
+    "position_m": 0.055220758470974914,
+    "clear": "True",
+    "success": false,
+    "predicted_terminal_iou": 0.9760840168804796,
+    "actual_yaw_change_deg": 19.064414429449513
+  },
+  {
+    "trial": 2,
+    "mode": "push",
+    "face": "yp_bar_near",
+    "distance_m": 0.0384,
+    "parent_steps": 292,
+    "steps": 366,
+    "elapsed": 74,
+    "parent_iou": 0.1338752830639863,
+    "iou": 0.41842039687423027,
+    "yaw_deg": 0.4749557521143618,
+    "position_m": 0.03854698494342742,
+    "clear": "True",
+    "success": false,
+    "predicted_terminal_iou": 0.9486615803652517,
+    "actual_yaw_change_deg": -12.643548182705246
+  },
+  {
+    "trial": 3,
+    "mode": "trim",
+    "face": "xp_center",
+    "distance_m": 0.0385,
+    "parent_steps": 366,
+    "steps": 432,
+    "elapsed": 66,
+    "parent_iou": 0.41842039687423027,
+    "iou": 0.8915906298087314,
+    "yaw_deg": 0.014594956357358082,
+    "position_m": 0.0017940101620640136,
+    "clear": true,
+    "success": "True",
+    "predicted_terminal_iou": 0.963438728471915,
+    "actual_yaw_change_deg": -0.4895507084717199
+  }
+]
