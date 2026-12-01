@@ -22,7 +22,9 @@ class TaskManager:
     def execute_contact(self,p,execute):
         r=self.r;q=fw.pose(r.env)[3];t=len(r.actions);iou=float(r.m['iou'])
         clear=execute();end=fw.pose(r.env)[3];elapsed=len(r.actions)-t
-        self.contacts.memory.record(q,end,p,clear,elapsed)
+        moved_during_recovery = (self.recovering and fw.valid(r.m)
+                                 and np.linalg.norm(end[:2]-q[:2]) >= .004)
+        self.contacts.memory.record(q,end,p,clear or moved_during_recovery,elapsed)
         self.events.append(dict(trial=len(self.events)+1,mode=p.mode,face=p.face,distance_m=p.distance,
             parent_steps=t,steps=len(r.actions),elapsed=elapsed,parent_iou=iou,iou=r.m['iou'],
             yaw_deg=r.m['yaw_error_degrees'],position_m=r.m['position_error'],clear=clear,success=r.reached(),
@@ -34,7 +36,12 @@ class TaskManager:
         improved=value<self.best_loss-.002 or current_iou>self.best_iou+.015
         self.best_loss=min(self.best_loss,value);self.best_iou=max(self.best_iou,current_iou)
         self.stagnant=0 if improved else self.stagnant+1
-        if self.stagnant>=6:return TaskResult(Status.TERMINAL,'no_progress_6_contacts')
+        if self.stagnant>=6:
+            from recovery import position_exceeded
+            if p.mode == 'rotation' and position_exceeded(r):
+                # Let the exit from an out-of-bounds rotation reach its recovery path.
+                return None
+            return TaskResult(Status.TERMINAL,'no_progress_6_contacts')
     def run(self):
         r=self.r;init=r.start();r.expected_initial=init.sig.copy()
         r.initial_node = init

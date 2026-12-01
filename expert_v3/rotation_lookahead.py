@@ -46,6 +46,10 @@ def pick(pos, yaw, angle, eef, target, blocked, response, target_yaw):
                 dest, _, _, risk = forecast_stroke(stop,heading,remaining,nxt,speed,np.asarray(motion))
                 future.append(risk + np.linalg.norm(dest-target) + .04/abs(speed))
         rank = penalty + .35*np.linalg.norm(stop-target) + min(future,default=0. if abs(remaining)<=.04 else 1.) + .025/abs(rate)
+        distance = np.linalg.norm(pos-target)
+        growth = np.linalg.norm(stop-target) - distance
+        if distance > .075 and abs(angle) <= np.deg2rad(35):
+            rank += 2.*max(0., growth-.010)
         choices.append(((rank,cost),face,approach,forecast))
     return min(choices,key=lambda x:x[0]) if choices else None
 

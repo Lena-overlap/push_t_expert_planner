@@ -49,21 +49,23 @@ class TranslationTask:
         cancel_pose = None
         while len(r.actions)<r.limit and fw.valid(r.m) and not r.reached():
             safe=SafeHandoff.staged(c,r.obs)
-            if safe and cancel_count >= 2 and not fw.ok(r.m,r.env):
-                pose = fw.pose(r.env)[3]
-                if np.linalg.norm(pose[:2]) < .001 and fw.close_pose(cancel_pose,pose,.0002,.2):
-                    # Hold the raised gripper for one control tick before replanning.
-                    hold = np.zeros(7)
-                    hold[-1] = 1. if c.grip_mode == 'closed' else -1.
-                    r.step(hold, ('translation', 'handoff_settle'))
-                    if not fw.valid(r.m) or r.reached() or len(r.actions) >= r.limit:
-                        return TaskResult(Status.TERMINAL, 'episode_end')
-                    self.exhausted = True
-                    return TaskResult(Status.BLOCKED,'staged_repeated_cancel')
+            before=fw.pose(r.env)[3];eef=np.asarray(r.obs['robot0_eef_pos']).copy()
+            request_handoff = (cancel_count >= 2 and not fw.ok(r.m,r.env)
+                and np.linalg.norm(before[:2]) < .001
+                and fw.close_pose(cancel_pose,before,.0002,.2))
+            if safe and request_handoff:
+                # Hold the raised gripper for one control tick before replanning.
+                hold = np.zeros(7)
+                hold[-1] = 1. if c.grip_mode == 'closed' else -1.
+                r.step(hold, ('translation', 'handoff_settle'))
+                if not fw.valid(r.m) or r.reached() or len(r.actions) >= r.limit:
+                    return TaskResult(Status.TERMINAL, 'episode_end')
+                self.exhausted = True
+                return TaskResult(Status.BLOCKED,'staged_repeated_cancel')
             exhausted=getattr(c,'joint_terminal',False) or (getattr(c,'large_route',False) and getattr(c,'joint_attempts',0)>=3) or getattr(c,'_v5_terminal',False)
             if not fw.ok(r.m,r.env) and safe and exhausted:
                 self.exhausted=True;return TaskResult(Status.BLOCKED,'staged_exhausted')
-            before=fw.pose(r.env)[3];eef=np.asarray(r.obs['robot0_eef_pos']).copy()
+            c.pause_after_retreat = request_handoff
             aborts_before = c.feedback_pre_push_aborts
             cmd=c.action(r.obs);self.reports.flush()
             if c.feedback_pre_push_aborts > aborts_before:
@@ -91,14 +93,14 @@ class TranslationTask:
             if r.reached():return TaskResult(Status.TERMINAL,'success')
             if manager.recovering:
                 from recovery import rotation_ready
-                if manager.recovery_contacts and rotation_ready(r):
+                if manager.recovery_contacts and rotation_ready(r) and r.m['position_error'] < .075:
                     manager.recovering=False
                     manager.recovery_events.append(dict(step=len(r.actions),event='ready',contacts=manager.recovery_contacts))
                     if manager.state.yaw>2.5:
                         kind='arc' if manager.state.yaw>60 else 'continuous'
                         return TaskResult(Status.ROTATE,'position_recovered',fw.Proposal('rotation:'+kind,0.,0.,'rotation'))
                 if manager.recovering:
-                    options=manager.contacts.memory.options(fw.pose(r.env)[3],r.obs['robot0_eef_pos'],r.limit-len(r.actions),r.env.target_xy,r.env.target_yaw)
+                    options=manager.contacts.translation_options(r,fw.pose(r.env)[3],r.limit-len(r.actions),recovering=True)
                     proposal=options[0] if options else None
                 else:proposal=manager.contacts.choose(r,manager.stagnant)
             else:proposal=manager.contacts.choose(r,manager.stagnant)

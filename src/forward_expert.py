@@ -129,6 +129,57 @@ def finish_contact(r):
     return valid(r.m) and r.prepare(True)
 
 
+def approach_with_clearance(r, approach, wrist, allow_yaw_relaxation=False):
+    """Recover from a low or stalled approach before descending to contact."""
+    start_xy = np.asarray(r.obs['robot0_eef_pos'])[:2].copy()
+    clearance = .94
+    # Parallel fingers admit two equivalent downward-facing orientations.
+    alternate_wrist = wrist @ np.diag([-1., -1., 1.])
+    def reach(phase, goal, orientation, timeout):
+        best_turn = float('inf')
+        stalled = 0
+        for _ in range(timeout):
+            eef = np.asarray(r.obs['robot0_eef_pos'])
+            action = r.move(goal, orientation)
+            if np.linalg.norm(eef-goal) < .010 and np.linalg.norm(action[3:6]) < .25:
+                return True
+            if phase != 'approach_lift' and eef[2] < .90:
+                return False
+            if phase == 'approach_turn':
+                from scipy.spatial.transform import Rotation
+                site = r.env.robots[0].eef_site_id['right']
+                current = r.env.sim.data.site_xmat[site].reshape(3, 3)
+                turn = Rotation.from_matrix(orientation @ current.T).magnitude()
+                if turn < best_turn - .025:
+                    best_turn, stalled = turn, 0
+                else:
+                    stalled += 1
+                if stalled >= 12:
+                    return False
+            if not valid(r.m) or not r.step(action, ('search', phase)):
+                return False
+        return False
+
+    if not reach('approach_lift', np.r_[start_xy, clearance], None, 25):
+        return False
+    if allow_yaw_relaxation and reach('approach_translate', np.r_[approach, clearance], None, 35):
+        site = r.env.robots[0].eef_site_id['right']
+        current = r.env.sim.data.site_xmat[site].reshape(3, 3).copy()
+        if current[2, 2] < -.90:
+            return current
+    staging = np.array([-.10, 0., .96])
+    for point, orientation in ((np.r_[start_xy, clearance], alternate_wrist),
+                               (staging, wrist), (staging, alternate_wrist)):
+        if not reach('approach_lift', np.r_[r.obs['robot0_eef_pos'][:2], clearance], None, 25):
+            return False
+        if not reach('approach_reposition', point, None, 35):
+            continue
+        if (reach('approach_turn', point, orientation, 45)
+                and reach('approach_translate', np.r_[approach, clearance], orientation, 45)):
+            return orientation
+    return False
+
+
 def push(r,p,faces):
     from geometry import tee_robot_contact
     from translation_controller import stop_buffer
@@ -137,6 +188,7 @@ def push(r,p,faces):
     point=xy+rot(yaw)@f.xy; approach=point-.024*n
     if np.any(approach<[-.26,-.25]) or np.any(approach>[.21,.25]): return False
     wrist=RepositioningPushTExpert.wrist_rotation(SimpleNamespace(environment=env),n)
+    approach_retried = False
     # Approach and descend with original gains, tolerances, and bounded phase duration.
     for name,z,timeout,tol in [('approach',.90,45,.010),('descend',.824,30,.007)]:
         goal=np.r_[approach,z]; done=False
@@ -144,18 +196,47 @@ def push(r,p,faces):
             eef=np.asarray(r.obs['robot0_eef_pos']); a=r.move(goal,wrist)
             if np.linalg.norm(eef-goal)<tol and (name!='approach' or np.linalg.norm(a[3:6])<.25):
                 done=True; break
-            if name=='approach' and eef[2]<.885: return False
+            if name=='approach' and eef[2]<.885: break
             if not valid(r.m) or not r.step(a,('search',name)): return False
             if ok(r.m,env): return finish_contact(r)
-        if not done: return False
+        if not done:
+            if name != 'approach':
+                return False
+            retry_wrist = approach_with_clearance(r, approach, wrist, p.mode == 'trim' and p.distance <= .006)
+            if retry_wrist is False:
+                return False
+            wrist = retry_wrist
+            approach_retried = True
+            if ok(r.m, env): return finish_contact(r)
+    short_trim = p.mode == 'trim' and p.distance <= .006
+
+    def finish_push():
+        if short_trim:
+            # Unload the fingers along the face before lifting a just-aligned object.
+            for _ in range(4):
+                _, touching = tee_robot_contact(env)
+                if not touching:
+                    break
+                if not valid(r.m) or not r.step(np.r_[-.055*n, np.zeros(4), 1.], ('search', 'trim_unload')):
+                    return False
+        return finish_contact(r)
+
     origin=xy.copy(); eef0=np.asarray(r.obs['robot0_eef_pos'])[:2].copy(); last=0.; stalls=0; seek=0; acquired=False; anchor=None
+    start_position_error = r.m['position_error']
+    start_yaw_error = r.m['yaw_error_degrees']
     target_distance=p.distance; samples=[]; last_adapt=-1.; max_distance=min(CAPS.get(p.face,.075),p.distance+.015)
     # Frozen stroke direction for measured distance; material tracking only after verified contact.
     for _ in range(84):
         cur,ang,_,_=pose(env); eef=np.asarray(r.obs['robot0_eef_pos']); motion=float((cur-origin)@n)
         prog=max(0.,motion-last); last=motion
-        if ok(r.m,env): return finish_contact(r)
+        if ok(r.m,env): return finish_push()
         if not valid(r.m): return False
+        if acquired and not short_trim:
+            position_growth = r.m['position_error'] - start_position_error
+            yaw_growth = r.m['yaw_error_degrees'] - start_yaw_error
+            if ((position_growth > .022 and yaw_growth > -5.)
+                    or (start_position_error < .065 and yaw_growth > 10. and position_growth > -.025)):
+                break
         # Terminal strokes estimate the local SE(2) response from *actual* motion,
         # and optimize the stopping distance against polygon IoU. Do not change
         # contact or command direction merely because the prior was inaccurate.
@@ -178,6 +259,10 @@ def push(r,p,faces):
         if (eef[:2]-eef0)@n>target_distance+.035: break
         if abs(wrapped(ang-yaw))>np.deg2rad(38): break
         cap=float(np.clip(gap*20,.055,.70)) if acquired else .24
+        if not short_trim and p.distance <= .018 and start_position_error < .020 and start_yaw_error > 5.:
+            cap = min(cap, .085 if acquired else .10)
+        if short_trim and (acquired or (p.distance <= .0025 and not approach_retried)) and r.m['iou'] >= .80:
+            cap = min(cap, .06 if acquired else .075)
         cmd=n*cap; desired_wrist=wrist
         # Co-rotate with material face if turning. Do not chase slipped contact beyond envelope.
         if anchor is not None and abs(wrapped(ang-yaw))>np.deg2rad(4):
@@ -188,13 +273,13 @@ def push(r,p,faces):
         if cmd@n<=0 or np.any(eef[:2]+.05*cmd<LOW) or np.any(eef[:2]+.05*cmd>HIGH): break
         a=r.move(np.r_[eef[:2],.824],desired_wrist,cap=.25); a[:2]=cmd
         if not r.step(a,('joint','trim' if p.mode=='trim' else 'push')): return False
-    if ok(r.m,env): return finish_contact(r)
+    if ok(r.m,env): return finish_push()
     # Disengage along the last face normal, then rise; require real clearance.
     eef=np.asarray(r.obs['robot0_eef_pos']); target=np.r_[np.clip(eef[:2]-.016*n,LOW,HIGH),eef[2]]
     for _ in range(18):
         if np.linalg.norm(np.asarray(r.obs['robot0_eef_pos'])-target)<.006: break
         if not valid(r.m) or not r.step(r.move(target),('search','retreat')): return False
-        if ok(r.m,env): return finish_contact(r)
+        if ok(r.m,env): return finish_push()
     return r.prepare(True)
 
 

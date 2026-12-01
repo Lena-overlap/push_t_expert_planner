@@ -257,6 +257,8 @@ class FourWayPlanningMixin:
             else:
                 return self._direct_move(eef, self._four_post_target)
         if self.phase == 'four_lift':
+            if getattr(self, 'pause_after_retreat', False):
+                return self._direct_move(eef, np.r_[eef[:2], .91])
             self._four_post_steps += 1
             if eef[2] >= .895 or self._four_post_steps >= 24:
                 self.phase = 'plan'
