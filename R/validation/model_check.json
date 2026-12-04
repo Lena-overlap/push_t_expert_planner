@@ -1,0 +1,23 @@
+{
+  "upstream_runner": true,
+  "upstream_rotation_fsm": true,
+  "upstream_staged_planner": true,
+  "upstream_lookahead": true,
+  "upstream_push": true,
+  "shape": "R",
+  "translation_faces": 12,
+  "rotation_faces": 12,
+  "measured_forward_extras": 6,
+  "holes_retained": 1,
+  "max_geometry_prediction_error": 9.020562075079397e-17,
+  "centered_180_iou": 0.3749999999999997,
+  "canonical_samples": {
+    "xp_center": 10,
+    "xn_center": 17,
+    "yp_bar_near": 20,
+    "yp_stem_mid": 13,
+    "yn_bar_near": 19,
+    "yn_stem_mid": 16
+  },
+  "rotation_response_count": 56
+}

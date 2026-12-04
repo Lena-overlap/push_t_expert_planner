@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "yaw_bins": 4,
+  "environment": null,
+  "shape": "A",
+  "entries": [
+    {
+      "contact": 0,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -0.12054335536623532,
+      "translation_per_stroke": 1.0034595453575044,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 0,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 4,
+      "reliable": false,
+      "rate_rad_per_m": -0.0490751960225423,
+      "translation_per_stroke": 1.0018833951260446,
+      "sign_consistency": 0.75
+    },
+    {
+      "contact": 0,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -0.06876633126563576,
+      "translation_per_stroke": 1.00233293589388,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 0,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 2,
+      "reliable": false,
+      "rate_rad_per_m": -0.09934377126759862,
+      "translation_per_stroke": 1.0052083787310038,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 1,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -0.12513733409234717,
+      "translation_per_stroke": 1.001286144268354,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 1,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 0.2498943920629957,
+      "translation_per_stroke": 1.0050300939719046,
+      "sign_consistency": 0.8
+    },
+    {
+      "contact": 1,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 3,
+      "reliable": false,
+      "rate_rad_per_m": -0.06907393929302907,
+      "translation_per_stroke": 1.0067965840709059,
+      "sign_consistency": 0.6666666666666666
+    },
+    {
+      "contact": 1,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 0.35212388711907944,
+      "translation_per_stroke": 0.9981579659090496,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 2,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -6.439315637872595,
+      "translation_per_stroke": 0.7438079160094566,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 2,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -6.326780281901939,
+      "translation_per_stroke": 0.7500604954306938,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 2,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -6.508530369862899,
+      "translation_per_stroke": 0.748833659868803,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 2,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -6.737672943345566,
+      "translation_per_stroke": 0.7358842742888922,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 3,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": 6.415271329713512,
+      "translation_per_stroke": 0.7413651044080769,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 3,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": 6.590173112415239,
+      "translation_per_stroke": 0.732988627965088,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 3,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": 6.573042191334412,
+      "translation_per_stroke": 0.7297255018179665,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 3,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": 6.404998970567957,
+      "translation_per_stroke": 0.74416947956367,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 4,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 3.328547868091007,
+      "translation_per_stroke": 0.970976943743161,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 4,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 4.121421812105059,
+      "translation_per_stroke": 0.9518655937051184,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 4,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": 4.080160188523193,
+      "translation_per_stroke": 0.952873141139906,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 4,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 2.953400702624831,
+      "translation_per_stroke": 0.9790416108227852,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 5,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -3.806073854880251,
+      "translation_per_stroke": 0.9649059438723786,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 5,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -3.2915725808153704,
+      "translation_per_stroke": 0.9736378939268218,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 5,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -2.2998615476993565,
+      "translation_per_stroke": 0.9871947876137036,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 5,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": -4.064370729444058,
+      "translation_per_stroke": 0.960125637383388,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 6,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -1.4171997501171094,
+      "translation_per_stroke": 0.9902626203324681,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 6,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": -0.713965581643284,
+      "translation_per_stroke": 0.9965547580007832,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 6,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -1.5662139342060373,
+      "translation_per_stroke": 0.9858494016735653,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 6,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -1.7777455692184023,
+      "translation_per_stroke": 0.9814734929516487,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 7,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": 5.638136132182981,
+      "translation_per_stroke": 0.8669564028485686,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 7,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": 5.118400953259036,
+      "translation_per_stroke": 0.9004750509319321,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 7,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 4.863301981883157,
+      "translation_per_stroke": 0.9287233785381682,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 7,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": 4.876595655675575,
+      "translation_per_stroke": 0.9192589140954692,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 8,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 1.08234474074976,
+      "translation_per_stroke": 0.9926051971760841,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 8,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": 1.6543860215999195,
+      "translation_per_stroke": 0.9862721217524827,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 8,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 1.2912366726397908,
+      "translation_per_stroke": 0.9844694480067793,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 8,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 5,
+      "reliable": true,
+      "rate_rad_per_m": 2.714701611924791,
+      "translation_per_stroke": 0.9541934545384936,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 9,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -6.407118122109448,
+      "translation_per_stroke": 0.8150308060620489,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 9,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": -6.2925323747662665,
+      "translation_per_stroke": 0.8324546168118716,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 9,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": -6.241700793362909,
+      "translation_per_stroke": 0.8468573465316895,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 9,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -5.935103922491215,
+      "translation_per_stroke": 0.842805102599248,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 10,
+      "yaw_bin": 0,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -0.12746477700463626,
+      "translation_per_stroke": 1.0043796495058706,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 10,
+      "yaw_bin": 1,
+      "trials": 5,
+      "effective": 3,
+      "reliable": true,
+      "rate_rad_per_m": -0.07335427174448572,
+      "translation_per_stroke": 0.9990104446240597,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 10,
+      "yaw_bin": 2,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -0.06743264158890155,
+      "translation_per_stroke": 1.0031333279020263,
+      "sign_consistency": 1.0
+    },
+    {
+      "contact": 10,
+      "yaw_bin": 3,
+      "trials": 5,
+      "effective": 4,
+      "reliable": true,
+      "rate_rad_per_m": -0.05811037244681857,
+      "translation_per_stroke": 0.9999794903992705,
+      "sign_consistency": 1.0
+    }
+  ],
+  "normalization": "turn per measured tool travel"
+}

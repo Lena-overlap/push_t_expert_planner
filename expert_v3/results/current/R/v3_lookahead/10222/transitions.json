@@ -1,0 +1,42 @@
+[
+  {
+    "step": 0,
+    "task": "rotation",
+    "yaw_deg": 180.0
+  },
+  {
+    "step": 231,
+    "task": "translation",
+    "yaw_deg": 112.45912104623682
+  },
+  {
+    "step": 231,
+    "task": "rotation",
+    "yaw_deg": 112.45912104623682
+  },
+  {
+    "step": 455,
+    "task": "translation",
+    "yaw_deg": 73.17908588861182
+  },
+  {
+    "step": 455,
+    "task": "rotation",
+    "yaw_deg": 73.17908588861182
+  },
+  {
+    "step": 698,
+    "task": "translation",
+    "yaw_deg": 26.578328048122145
+  },
+  {
+    "step": 698,
+    "task": "rotation",
+    "yaw_deg": 26.578328048122145
+  },
+  {
+    "step": 770,
+    "task": "translation",
+    "yaw_deg": 1.712383323802188
+  }
+]

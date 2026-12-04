@@ -257,6 +257,8 @@ class FourWayPlanningMixin:
             else:
                 return self._direct_move(eef, self._four_post_target)
         if self.phase == 'four_lift':
+            if getattr(self, 'pause_after_retreat', False):
+                return self._direct_move(eef, np.r_[eef[:2], .91])
             self._four_post_steps += 1
             if eef[2] >= .895 or self._four_post_steps >= 24:
                 self.phase = 'plan'
@@ -1079,7 +1081,7 @@ class TargetAwareExpert(YawGuardExpert):
         if (not success and self.mode=='translate' and self.grip_mode=='closed' and self.phase=='plan'
                 and eef[2]>=.895 and distance<.015 and err>=3.5 and self._fine_reentries<1
                 and self.rotate_steps<self.rotate_budget_steps-20 and self.rotate_pushes<self.max_rotate_pushes
-                and getattr(self.environment,'timestep',400)<300):
+                and getattr(self.environment,'timestep',400)<getattr(self.environment,'expert_step_limit',400)-100):
             self._fine_reentries+=1
             self._set_mode('rotate',err)
         # Use finer speed and margin near the target; preserve coarse XY control.
@@ -1342,7 +1344,7 @@ class WideAngleTranslationController(LargeRouteTranslation):
         if not self.large_route: return super()._plan_four_way(position,rotation,target,angle,eef)
         self._finish_joint()
         if self.joint_attempts>=3 or self.joint_terminal: return False
-        env=self.environment; remaining=400-int(env.timestep)
+        env=self.environment; remaining=getattr(env,"expert_step_limit",400)-int(env.timestep)
         pose=np.r_[rotation_2d(-env.target_yaw)@(position-target),-angle]
         plan=self.planner.solve(pose,target,env.target_yaw,eef,remaining,3-self.joint_attempts,self.joint_rates,self.joint_blocked)
         if plan is None:
@@ -1396,7 +1398,7 @@ class WideAngleTranslationController(LargeRouteTranslation):
         elif abs(wrapped(env.target_yaw-yaw))>np.deg2rad(30 if self.wide_angle_route else 16): reason='joint_yaw_limit'
         elif gap<=buffer: reason='joint_distance'
         elif travel>p['joint_motion_m']+.035 or p['joint_seek_steps']>=24 or p['joint_servo_steps']>=60: reason='joint_travel_or_time_limit'
-        elif int(env.timestep)>=397: reason='joint_episode_end'
+        elif int(env.timestep)>=getattr(env,"expert_step_limit",400)-3: reason='joint_episode_end'
         if reason:
             p['feedback_stop_reason']=reason; p['feedback_remaining_at_stop_m']=gap; p['feedback_buffer_at_stop_m']=buffer
             self.phase='plan'; self.feedback_stops+=1
@@ -1499,7 +1501,7 @@ class ContactRecoveryController(WideAngleTranslationController):
         elif abs(wrapped(env.target_yaw-yaw)) > np.deg2rad(30): reason = 'joint_yaw_limit'
         elif gap <= buffer: reason = 'joint_distance'
         elif travel > p['joint_motion_m']+.035 or p['joint_seek_steps'] >= 24 or p['joint_servo_steps'] >= 60: reason = 'joint_travel_or_time_limit'
-        elif int(env.timestep) >= 397: reason = 'joint_episode_end'
+        elif int(env.timestep) >= getattr(env,"expert_step_limit",400)-3: reason = 'joint_episode_end'
         xy_command = None
         if reason is None and p['joint_ever_contact']:
             if p.get('joint_recovering') and progress >= self.MIN_PROGRESS:
@@ -1659,7 +1661,7 @@ class AdaptiveTranslationController(MaterialTrackingController):
     def planner(self):return self._calibrated_planners['wide' if self.wide_angle_route else 'standard']
     def _adapt_joint(self,p,xy,yaw,eef):
         env=self.environment;snap=self.joint_snapshot
-        if snap is None or not p.get('joint_contact') or int(env.timestep)>380:return
+        if snap is None or not p.get('joint_contact') or int(env.timestep)>getattr(env,"expert_step_limit",400)-20:return
         seq=p['joint_sequence'];name=seq[0];n=p['normal'];motion=float((xy-p['joint_origin'])@n)
         if motion<.003 or motion-p.get('joint_last_adapt_m',0.)<.0025:return
         p['joint_last_adapt_m']=motion

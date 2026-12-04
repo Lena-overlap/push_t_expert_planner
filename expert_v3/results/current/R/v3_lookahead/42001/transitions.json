@@ -1,0 +1,12 @@
+[
+  {
+    "step": 0,
+    "task": "translation",
+    "yaw_deg": 10.000000000000004
+  },
+  {
+    "step": 960,
+    "task": "translation_contact_selection",
+    "reason": "staged_repeated_cancel"
+  }
+]

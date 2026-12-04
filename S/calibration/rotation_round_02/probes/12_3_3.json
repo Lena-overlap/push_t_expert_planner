@@ -1,0 +1,46 @@
+{
+  "id": "12_3_3",
+  "seed": 52233,
+  "contact_id": 12,
+  "yaw_bin": 3,
+  "repeat": 3,
+  "yaw_rad": 2.3016760010025057,
+  "point": [
+    -0.04,
+    0.06
+  ],
+  "normal": [
+    0.0,
+    -1.0
+  ],
+  "status": "stroke_complete",
+  "valid": false,
+  "steps": 129,
+  "contact_frames": 13,
+  "obstacle_contact": true,
+  "invalid_pose": false,
+  "requested_stroke_m": 0.025,
+  "actual_eef_stroke_m": 0.02470162411807731,
+  "net_local_delta": [
+    0.004918100602134441,
+    -0.02309273021092116,
+    0.11381027226625484
+  ],
+  "stroke_local_delta": [
+    0.004833406637280257,
+    -0.022758136794793,
+    0.11192285492293454
+  ],
+  "initial_xyz": [
+    -0.09527593070380207,
+    -0.014111936182686526,
+    0.8149561179468792
+  ],
+  "final_xyz": [
+    -0.08136446511866745,
+    0.0049650926059042495,
+    0.8149563043931604
+  ],
+  "actual_start_yaw_rad": 2.3016832242535084,
+  "trace": "F:\\push_t_expert_time_unlimited\\S\\calibration\\rotation_round_02\\traces\\12_3_3.csv"
+}

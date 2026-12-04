@@ -83,7 +83,7 @@ class Lattice:
         end=end0[:,:,None,:]+normal[:,:,None,:]*distances[...,None]
         valid=feasible[...,None]&(distances>=minimum[...,None])&np.all((end>=LOW)&(end<=HIGH),axis=-1)
         # Conservative but not a hard deadline: allow an 8-step estimate slack.
-        # Search uses real executed steps for all actual limits.
+        # The forward controller uses real executed steps for all actual limits.
         steps=np.ceil(40+np.linalg.norm(tool[:,None,:]-approach,axis=-1)[...,None]/.0045+np.maximum(distances,0)/.0034)
         valid &= steps<=budget[:,None,None]+8
         if last is not None: valid &= (np.arange(self.face_count)[None,:,None]!=np.asarray(last)[:,None,None])
@@ -100,7 +100,7 @@ class Lattice:
         q=np.asarray(q);goal=np.asarray(goal); tool=np.asarray(eef)[:2]
         out=self.expand(q,tool,[budget],goal,heading)
         states,tools,times,costs,distances,face_ids=[x[0] if i<5 else x for i,x in enumerate(out)]
-        # Deduplicate clipped/equal distances BEFORE allocating physical trials.
+        # Deduplicate clipped/equal distances before ranking contact proposals.
         ids=[];seen=set()
         for i in np.argsort(costs):
             if not np.isfinite(costs[i]):continue

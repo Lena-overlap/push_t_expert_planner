@@ -1,0 +1,46 @@
+{
+  "id": 16,
+  "seed": 31016,
+  "repeat": 0,
+  "yaw_bin": 1,
+  "yaw_rad": -0.34651137804037235,
+  "contact_id": 4,
+  "point": [
+    -0.06,
+    0.048
+  ],
+  "normal": [
+    1.0,
+    -0.0
+  ],
+  "status": "stroke_complete",
+  "valid": true,
+  "steps": 131,
+  "contact_frames": 9,
+  "obstacle_contact": false,
+  "invalid_pose": false,
+  "requested_stroke_m": 0.025,
+  "actual_eef_stroke_m": 0.02467830680357249,
+  "net_local_delta": [
+    0.02212691810970668,
+    -0.0049377711328608955,
+    -0.11904867137878987
+  ],
+  "stroke_local_delta": [
+    0.021255969751698946,
+    -0.004496190928276693,
+    -0.11231422009369979
+  ],
+  "initial_xyz": [
+    0.07357334070217464,
+    -0.02510932845526484,
+    0.8149563043985248
+  ],
+  "final_xyz": [
+    0.09270814740400649,
+    -0.03726832764424873,
+    0.8149563043931604
+  ],
+  "actual_start_yaw_rad": -0.34651137804037235,
+  "trace": "F:\\push_t_expert_planner\\S\\calibration\\round_01\\traces\\0016.csv"
+}

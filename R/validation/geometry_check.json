@@ -1,0 +1,16 @@
+{
+  "shape": "R",
+  "cells": 22,
+  "area_m2": 0.008800000000000011,
+  "holes": 1,
+  "center_of_mass_m": [
+    0.0009090909090909102,
+    0.003636363636363624
+  ],
+  "mujoco_center_of_mass_m": [
+    0.0009090909090909075,
+    0.003636363636363634
+  ],
+  "contacts": 12,
+  "contact_geometry_valid": true
+}
